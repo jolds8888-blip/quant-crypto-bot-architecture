@@ -1,0 +1,10 @@
+[package]
+name = "orderbook_core"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-GC fixed-point L2 order book and imbalance engine for polyglot HFT architecture"
+license = "MIT"
+
+[lib]
+name = "orderbook_core"
+path = "src/lib.rs"

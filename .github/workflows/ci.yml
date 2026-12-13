@@ -1,4 +1,4 @@
-name: CI
+name: Polyglot Fintech CI
 
 on:
   push:
@@ -6,19 +6,36 @@ on:
   pull_request:
 
 jobs:
-  go-and-python-checks:
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test & build Rust L2 orderbook core
+        run: (cd rust && cargo test && cargo build --release)
+
+  go-gateway:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.22"
+          go-version: "1.21"
+      - name: Test & build Go execution gateway
+        run: |
+          cd go
+          go test -v -race ./...
+          go build -o ../bin/exec-gateway ./cmd/exec-gateway
+          ../bin/exec-gateway -events 50000 -workers 8
+
+  python-alpha:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run Go unit tests
-        run: (cd go && go test -v -race ./...)
-      - name: Compile Python modules & run tests
+      - name: Compile Python modules & run unit tests
         run: |
-          python -m py_compile python/quant_engine/retry.py python/quant_engine/attention.py
+          python -m py_compile python/quant_engine/retry.py python/quant_engine/attention.py python/quant_engine/microstructure.py
           python -m unittest discover -s tests -v
