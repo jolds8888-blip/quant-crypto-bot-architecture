@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  go-and-python-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Go unit tests
+        run: (cd go && go test -v -race ./...)
+      - name: Compile Python modules & run tests
+        run: |
+          python -m py_compile python/quant_engine/retry.py python/quant_engine/attention.py
+          python -m unittest discover -s tests -v

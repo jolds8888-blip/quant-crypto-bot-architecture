@@ -1,0 +1,59 @@
+{
+  "name": "Quant Crypto Signal Router -> Telegram Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "quant-signal",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "101",
+      "name": "Quant Signal Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.body.confidence }}",
+              "operation": "largerEqual",
+              "value2": 0.8
+            }
+          ]
+        }
+      },
+      "id": "102",
+      "name": "Filter High Confidence (>= 0.80)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=[SIGNAL] {{ $json.body.symbol }} | {{ $json.body.side }} | Conf: {{ $json.body.confidence }} | Price: {{ $json.body.price }}"
+      },
+      "id": "103",
+      "name": "Dispatch Telegram Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [740, 260]
+    }
+  ],
+  "connections": {
+    "Quant Signal Webhook": {
+      "main": [[{"node": "Filter High Confidence (>= 0.80)", "type": "main", "index": 0}]]
+    },
+    "Filter High Confidence (>= 0.80)": {
+      "main": [[{"node": "Dispatch Telegram Alert", "type": "main", "index": 0}], []]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
