@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://t.me/dmitry_vac"><img src="https://img.shields.io/badge/Telegram-@dmitry__vac-10b981?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram @dmitry_vac"></a>
+  <a href="https://t.me/dmitry_vac"><img src="https://img.shields.io/badge/Telegram-10b981?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
   <a href="https://github.com/jolds8888-blip"><img src="https://img.shields.io/badge/Author-@jolds8888--blip-06b6d4?style=for-the-badge&logo=github&logoColor=white" alt="Author"></a>
   <a href="https://github.com/jolds8888-blip/quant-crypto-bot-architecture/actions"><img src="https://img.shields.io/badge/CI-Rust_+_Go_+_Python-0284c7?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge" alt="MIT License"></a>
@@ -152,4 +152,4 @@ Measured output of `bin/exec-gateway -events 50000 -workers 8` (Go 1.21, local I
 ## 🤝 Custom Fintech &amp; Polyglot Systems Engineering
 
 > Building **high-throughput trading infrastructure, Rust/Go low-latency backends, exchange connectivity, or bespoke AI systems**?
-> Message directly on Telegram: **[`t.me/dmitry_vac`](https://t.me/dmitry_vac)** (`@dmitry_vac`) or explore the full suite on [@jolds8888-blip](https://github.com/jolds8888-blip).
+> Reach out directly via the **[Telegram](https://t.me/dmitry_vac)** button or explore the full suite on [@jolds8888-blip](https://github.com/jolds8888-blip).
